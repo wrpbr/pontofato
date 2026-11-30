@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "com.pontofato/pontofato",
-  "description": "Find companies near a Brazilian location using prepared address joins. Free allowance, then paid.",
-  "version": "1.0.1",
+  "description": "Find companies near a Brazilian location using prepared address joins. Account allowance, then paid.",
+  "version": "1.1.1",
   "repository": { "url": "https://github.com/wrpbr/pontofato", "source": "github" },
   "websiteUrl": "https://pontofato.com",
   "remotes": [

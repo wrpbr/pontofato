@@ -26,19 +26,24 @@ Registered business counts do not prove demand or foot traffic.
 
 ## Choose the lookup
 
-- Address and local context: `GET /api/cep/{cep}`. Free; a CEP has eight digits.
-  Read `empresas_no_cep` for company totals and `pontos[].censo` for available census-sector measures.
-  This consolidation is free. Do not buy neighborhood access to answer a postal-code question.
+- Address and local context: `GET /api/cep/{cep}`; a CEP has eight digits.
+  The answer is short: read `resumo` for the center, the place, the counts and the census sector of the largest
+  building, and `empresas_no_cep` for company totals. Add `detalhe=pontos` for every point with its own census sector.
+  Do not buy neighborhood access to answer a postal-code question.
 - Companies at a CEP: `GET /api/empresas`.
 - Nearby CEPs: `GET /api/raio`, using the location and radius.
 - Business activity around a point: `GET /api/vizinhanca`, with the documented radius and activity filters.
+- Full commercial location report: `POST /api/relatorio/{cep}` (check price via `GET /api/relatorio/preco` or ownership via `GET /api/relatorio/{cep}`) combining CNEFE property mix, 2022 Census income/population, active companies in the postal code and surrounding activity radius in one call.
 
 Use existing tools or call these routes at `https://pontofato.com`.
 Read the [task index](https://pontofato.com/llms.txt) for the matching parameters.
+Without an account, only the sample CEPs 70040010, 70002900 and 01310100 open: their lookup, units, radius and first page of companies.
+A free account (OAuth sign-in in the MCP client, or an API key) gets 5 lookups per day; beyond that, each call costs US$ 0.0544 through x402 or prepaid credit.
 Check `quota.free_now` in the API index. If it includes `vizinhanca` or `*`,
-neighborhood billing is disabled. Otherwise, use the neighborhood allowance first.
+neighborhood billing is disabled. Otherwise, use the account's own neighborhood allowance first;
+without an account, each neighborhood call costs US$ 0.10.
 Beyond it, compare the quote with existing credit or packages.
-If you only need an address, use the free address lookup.
+If you only need an address, use the CEP lookup.
 
 ## Check the result
 
